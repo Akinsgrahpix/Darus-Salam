@@ -1,6 +1,7 @@
 import React from "react";
 
 const AboutHero = () => {
+  window.scrollTo(0, 0); 
   return (
     <section className="relative h-[60vh] flex items-center justify-center text-center text-white overflow-hidden">
       

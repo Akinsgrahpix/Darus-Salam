@@ -5,7 +5,8 @@ import About from '../component/About'
 import Programs from '../component/Programs'
 import Contact from '../component/Contact'
 import Footer from '../component/Footer'
-import Trying from '../component/Trying'
+
+
 
 
 const HomePage = () => {
@@ -17,7 +18,7 @@ const HomePage = () => {
         <Programs />
         <Contact />
         <Footer />
-        <Trying />
+     
     </div>
   )
 }

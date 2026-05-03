@@ -6,37 +6,38 @@ const leaders = [
     name: "Sarah Chen",
     role: "CEO",
     bio: "Visionary leadership guiding our global growth and strategy.",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400",
+    image: "https://media.istockphoto.com/id/2180847233/photo/back-view-of-southeast-asian-muslim-man-wearing-white-muslim-clothes-with-hand-gesture.webp?a=1&b=1&s=612x612&w=0&k=20&c=al-yDdA74kElQiLXZ7n3MKvpL--LXjqorkUPAP_ukB4=",
   },
   {
     name: "Mark Peterson",
     role: "CFO",
     bio: "Expert financial steward ensuring fiscal responsibility and long-term stability.",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=400",
+    image: "https://media.istockphoto.com/id/2180847233/photo/back-view-of-southeast-asian-muslim-man-wearing-white-muslim-clothes-with-hand-gesture.webp?a=1&b=1&s=612x612&w=0&k=20&c=al-yDdA74kElQiLXZ7n3MKvpL--LXjqorkUPAP_ukB4=",
   },
   {
     name: "Anya Sharma",
     role: "CTO",
     bio: "Driving technological innovation and building cutting-edge solutions.",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=400",
+    image: "https://media.istockphoto.com/id/2180847233/photo/back-view-of-southeast-asian-muslim-man-wearing-white-muslim-clothes-with-hand-gesture.webp?a=1&b=1&s=612x612&w=0&k=20&c=al-yDdA74kElQiLXZ7n3MKvpL--LXjqorkUPAP_ukB4=",
   },
   {
+
     name: "David Rodriguez",
     role: "Head of Sales",
     bio: "Leading sales teams to achieve aggressive market expansion and customer satisfaction.",
-    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=400",
+    image: "https://media.istockphoto.com/id/2180847233/photo/back-view-of-southeast-asian-muslim-man-wearing-white-muslim-clothes-with-hand-gesture.webp?a=1&b=1&s=612x612&w=0&k=20&c=al-yDdA74kElQiLXZ7n3MKvpL--LXjqorkUPAP_ukB4=",
   },
   {
     name: "Michelle Lee",
     role: "Head of People & Culture",
     bio: "Fostering a positive, inclusive workplace environment for all employees.",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=400",
+    image: "https://media.istockphoto.com/id/2180847233/photo/back-view-of-southeast-asian-muslim-man-wearing-white-muslim-clothes-with-hand-gesture.webp?a=1&b=1&s=612x612&w=0&k=20&c=al-yDdA74kElQiLXZ7n3MKvpL--LXjqorkUPAP_ukB4=",
   },
   {
     name: "Muhammad Mahdi",
     role: "Minister Glory",
     bio: "aggressive market expansion and customer aggressive market expansion and customer",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=400"
+    image: "https://media.istockphoto.com/id/2180847233/photo/back-view-of-southeast-asian-muslim-man-wearing-white-muslim-clothes-with-hand-gesture.webp?a=1&b=1&s=612x612&w=0&k=20&c=al-yDdA74kElQiLXZ7n3MKvpL--LXjqorkUPAP_ukB4=",
   }
 ];
 

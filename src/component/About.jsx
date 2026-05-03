@@ -2,7 +2,7 @@ import React from 'react'
 
 const About = () => {
   return (
-      <section dir="ltr" className="pt-32 pb-16 bg-gray-50">
+      <section  dir="ltr" className="pt-32 pb-16 bg-gray-50">
         <div className="max-w-6xl mx-auto px-6 md:px-12">
 
           {/* Title */}

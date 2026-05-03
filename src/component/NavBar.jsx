@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Menu, X, LayoutDashboard } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 
 const NavBar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [active, setActive] = useState("home");
   const [scrolled, setScrolled] = useState(false);
-  const [showModal, setShowModal] = useState(false);
 
+  const location = useLocation();
   const closeMenu = () => setIsOpen(false);
 
   useEffect(() => {
@@ -17,7 +17,6 @@ const NavBar = () => {
       setScrolled(window.scrollY > 50);
 
       let current = "home";
-
       sections.forEach((section) => {
         const sectionTop = section.offsetTop - 120;
         if (window.scrollY >= sectionTop) {
@@ -32,101 +31,124 @@ const NavBar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Helper: is a given route the current page?
+  const isRoute = (path) => location.pathname === path;
+
+  // Active link class helper for hash-based sections
+  const sectionClass = (id) =>
+    `pb-1 transition-colors duration-200 ${
+      active === id
+        ? "text-green-600 border-b-2 border-green-600"
+        : "hover:text-green-600"
+    }`;
+
+  // Active link class helper for router-based pages
+  const routeClass = (path) =>
+    `pb-1 transition-colors duration-200 ${
+      isRoute(path)
+        ? "text-green-600 border-b-2 border-green-600"
+        : "hover:text-green-600"
+    }`;
+
   return (
     <>
       <nav
         dir="ltr"
         className={`fixed w-full z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-white shadow-md py-3"
-            : "bg-transparent py-5"
+          scrolled ? "bg-white shadow-md py-3" : "bg-transparent py-5"
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-          
-          <h1 className="text-2xl font-bold text-green-700">
-            Darus-Salam
-          </h1>
 
-          <ul className="hidden md:flex space-x-8 font-medium text-gray-700">
-            <li className="relative">
-              <a
-                href="#home"
-                className={`pb-1 ${
-                  active === "home" ? "text-green-600 border-b-2 border-green-600" : ""
-                }`}
-              >
+          {/* Logo */}
+          <Link to="/">
+            <h1 className="text-2xl font-bold text-green-700 cursor-pointer">
+              Darus-Salam
+            </h1>
+          </Link>
+
+          {/* Desktop Menu */}
+          <ul className="hidden md:flex space-x-8 font-medium text-gray-700 items-center">
+
+            <li>
+              <Link to="/" className={routeClass("/")}>
                 Home
-              </a>
+              </Link>
             </li>
 
-            <Link to="/about-us">
-              <li className="relative">
-                <a
-                  href="#about"
-                  className={`pb-1 ${
-                    active === "about" ? "text-green-600 border-b-2 border-green-600" : ""
-                  }`}
-                >
-                  About Us
-                </a>
-              </li>
-            </Link>
+            <li>
+              <Link to="/about-us" className={routeClass("/about-us")}>
+                About Us
+              </Link>
+            </li>
 
+            {/* Programs with dropdown */}
             <li className="relative group">
               <a
                 href="#programs"
-                className={`pb-1 flex items-center ${
-                  active === "programs" ? "text-green-600" : ""
+                className={`pb-1 flex items-center gap-1 transition-colors duration-200 ${
+                  active === "programs"
+                    ? "text-green-600 border-b-2 border-green-600"
+                    : "hover:text-green-600"
                 }`}
               >
                 Programs
+                <svg
+                  className="w-3 h-3 mt-0.5 transition-transform duration-200 group-hover:rotate-180"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
               </a>
 
-              {/* Dropdown menu adjusted for LTR */}
-              <div className="absolute left-0 mt-2 w-48 bg-white shadow-lg rounded-lg opacity-0 group-hover:opacity-100 invisible group-hover:visible transition-all duration-300">
-                <a href="#quran" className="block px-4 py-2 hover:bg-green-50">Quran & Tajweed</a>
-                <a href="#arabic" className="block px-4 py-2 hover:bg-green-50">Arabic Language</a>
-                <a href="#grammar" className="block px-4 py-2 hover:bg-green-50">Nahwu (Grammar)</a>
-                <a href="#morphology" className="block px-4 py-2 hover:bg-green-50">Sarf (Morphology)</a>
-                <a href="#creed" className="block px-4 py-2 hover:bg-green-50">Aqidah (Creed)</a>
-                <a href="#dictation" className="block px-4 py-2 hover:bg-green-50">Imla (Dictation)</a>
-                <a href="#kids" className="block px-4 py-2 hover:bg-green-50">Children's Lessons</a>
+              {/* Dropdown */}
+              <div className="absolute left-0 mt-2 w-52 bg-white shadow-lg rounded-lg opacity-0 group-hover:opacity-100 invisible group-hover:visible transition-all duration-300 border border-gray-100">
+                 <Link to="/quran-tajweed" className="block px-4 py-2 text-sm hover:bg-green-50 hover:text-green-700 rounded-t-lg">
+                 Quran &amp; Tajweed
+                </Link>
+                 <Link to="/arabic-language" className="block px-4 py-2 text-sm hover:bg-green-50 hover:text-green-700">
+                 Arabic Language
+                </Link>
+                 <Link to="/nahwu" className="block px-4 py-2 text-sm hover:bg-green-50 hover:text-green-700">
+                 Nahwu (Grammar)
+                </Link>
+                <a href="#morphology"  className="block px-4 py-2 text-sm hover:bg-green-50 hover:text-green-700">Sarf (Morphology)</a>
+                <a href="#creed"       className="block px-4 py-2 text-sm hover:bg-green-50 hover:text-green-700">Aqidah (Creed)</a>
+                <a href="#dictation"   className="block px-4 py-2 text-sm hover:bg-green-50 hover:text-green-700">Imla (Dictation)</a>
+                <a href="#kids"        className="block px-4 py-2 text-sm hover:bg-green-50 hover:text-green-700 rounded-b-lg">Children&apos;s Lessons</a>
               </div>
             </li>
 
-            <li className="relative">
-              <a
-                href="#gallery"
-                className={`pb-1 ${
-                  active === "gallery" ? "text-green-600 border-b-2 border-green-600" : ""
-                }`}
-              >
+            <li>
+              <a href="#gallery" className={sectionClass("gallery")}>
                 Gallery
               </a>
             </li>
 
-            <li className="relative">
-              <a
-                href="#contact"
-                className={`pb-1 ${
-                  active === "contact" ? "text-green-600 border-b-2 border-green-600" : ""
-                }`}
-              >
+            <li>
+              <a href="#contact" className={sectionClass("contact")}>
                 Contact Us
               </a>
             </li>
           </ul>
 
-          <button
-            onClick={() => setShowModal(true)}
-            className="hidden md:block bg-green-600 text-white px-5 py-2 rounded-full hover:bg-green-700 transition"
+          {/* Portal Button (desktop) */}
+          <Link
+            to="/daru-connect"
+            className="hidden md:flex items-center gap-2 bg-green-600 text-white px-5 py-2 rounded-full hover:bg-green-700 transition font-medium"
           >
-            Donate Now
-          </button>
+            <LayoutDashboard size={18} />
+            Portal
+          </Link>
 
+          {/* Hamburger (mobile) */}
           <div className="md:hidden">
-            <button onClick={() => setIsOpen(!isOpen)}>
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label="Toggle menu"
+            >
               {isOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
           </div>
@@ -134,51 +156,41 @@ const NavBar = () => {
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div dir="ltr" className="md:hidden bg-white px-6 pb-4 space-y-4 font-medium text-gray-700 shadow-inner">
-            <a href="#home" className="block" onClick={closeMenu}>Home</a>
-            <a href="#about" className="block" onClick={closeMenu}>About Us</a>
-            <a href="#programs" className="block" onClick={closeMenu}>Programs</a>
-            <a href="#gallery" className="block" onClick={closeMenu}>Gallery</a>
-            <a href="#contact" className="block" onClick={closeMenu}>Contact Us</a>
-
-            <button
-              onClick={() => {
-                setShowModal(true);
-                closeMenu();
-              }}
-              className="w-full bg-green-600 text-white py-2 rounded-full hover:bg-green-700 transition"
+          <div
+            dir="ltr"
+            className="md:hidden bg-white px-6 pb-6 pt-2 space-y-4 font-medium text-gray-700 shadow-inner"
+          >
+            <Link
+              to="/"
+              className={`block ${isRoute("/") ? "text-green-600 font-semibold" : ""}`}
+              onClick={closeMenu}
             >
-              Donate Now
-            </button>
+              Home
+            </Link>
+
+            <Link
+              to="/about-us"
+              className={`block ${isRoute("/about-us") ? "text-green-600 font-semibold" : ""}`}
+              onClick={closeMenu}
+            >
+              About Us
+            </Link>
+
+            <a href="#programs" className="block" onClick={closeMenu}>Programs</a>
+            <a href="#gallery"  className="block" onClick={closeMenu}>Gallery</a>
+            <a href="#contact"  className="block" onClick={closeMenu}>Contact Us</a>
+
+            <Link
+              to="/daru-connect"
+              onClick={closeMenu}
+              className="flex items-center justify-center gap-2 w-full bg-green-600 text-white py-2 rounded-full hover:bg-green-700 transition font-semibold"
+            >
+              <LayoutDashboard size={18} />
+              Portal
+            </Link>
           </div>
         )}
       </nav>
-
-      {/* Donation Modal */}
-      {showModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div dir="ltr" className="bg-white rounded-2xl p-8 w-full max-w-md relative">
-            <button
-              onClick={() => setShowModal(false)}
-              className="absolute top-4 right-4 text-gray-500 hover:text-black"
-            >
-              <X size={24} />
-            </button>
-
-            <h2 className="text-2xl font-bold mb-4 text-green-700">
-              Support Darus-Salam
-            </h2>
-
-            <p className="text-gray-600 mb-6">
-              Your donation helps us provide Islamic education and serve the community.
-            </p>
-
-            <button className="w-full bg-green-600 text-white py-3 rounded-full font-semibold hover:bg-green-700 transition">
-              Proceed to Donate
-            </button>
-          </div>
-        </div>
-      )}
     </>
   );
 };
